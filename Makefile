@@ -1,22 +1,50 @@
+NVM := . ~/.nvm/nvm.sh
+NODE_VERSION := 22.10.0
+NODE_CMD := $(NVM) && nvm install $(NODE_VERSION) &&
+
 NODE_WRAPPER = bunx
 NODE_BINARY = hardhat
 
-build:
-	@$(NODE_WRAPPER) $(NODE_BINARY) $@
-
-test:
-	@$(NODE_WRAPPER) $(NODE_BINARY) $@
-
-coverage:
-	@$(NODE_WRAPPER) $(NODE_BINARY) test --coverage
-
 .PHONY: build test coverage
 
-# start development environment (anvil like in foundry)
-node:
-	@$(NODE_WRAPPER) $(NODE_BINARY) $@
+####################################################################################################
+# DEVELOPMENT
+####################################################################################################
 
-MODULE_PATH = ignition/modules/Token.ts
+node:
+	@$(NODE_CMD) $(NODE_WRAPPER) $(NODE_BINARY) $@
+
+test:
+	@$(NODE_CMD) $(NODE_WRAPPER) $(NODE_BINARY) $@
+
+coverage:
+	@$(NODE_CMD) $(NODE_WRAPPER) $(NODE_BINARY) test --coverage
+
+####################################################################################################
+# SHIP
+####################################################################################################
+
+build:
+	@$(NODE_CMD) $(NODE_WRAPPER) $(NODE_BINARY) $@
+
 NETWORK = localhost
+MODULE_PATH = \
+	ignition/modules/Dev.ts
+
 deploy:
-	@$(NODE_WRAPPER) $(NODE_BINARY) ignition $@ $(MODULE_PATH) --network $(NETWORK)
+	@$(NODE_CMD) $(NODE_WRAPPER) $(NODE_BINARY) \
+		ignition \
+		--network $(NETWORK) \
+		$@ $(MODULE_PATH)
+
+####################################################################################################
+# SCRIPTS
+####################################################################################################
+
+account:
+	@$(NODE_CMD) $(NODE_WRAPPER) $(NODE_BINARY) \
+		run scripts/accounts.ts
+
+trade: deploy
+	@$(NODE_CMD) $(NODE_WRAPPER) $(NODE_BINARY) \
+		run scripts/$@.ts
