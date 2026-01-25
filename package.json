@@ -2,12 +2,18 @@
   "name": "sushi-ethereum-contract",
   "version": "1.0.0",
   "type": "module",
+  "scripts": {
+    "lint:sol": "solhint 'contracts/**/*.sol'"
+  },
   "devDependencies": {
     "@nomicfoundation/hardhat-ignition": "^3.0.7",
     "@nomicfoundation/hardhat-toolbox-viem": "^5.0.2",
     "@types/node": "^22.8.5",
     "forge-std": "foundry-rs/forge-std#v1.9.4",
     "hardhat": "^3.1.5",
+    "prettier": "^3.8.1",
+    "prettier-plugin-solidity": "^2.2.1",
+    "solhint": "^6.0.3",
     "typescript": "~5.8.0",
     "viem": "^2.43.0"
   },
