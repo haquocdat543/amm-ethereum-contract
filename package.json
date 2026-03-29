@@ -14,7 +14,7 @@
     "prettier": "^3.8.1",
     "prettier-plugin-solidity": "^2.2.1",
     "solhint": "^6.0.3",
-    "typescript": "~5.8.0",
+    "typescript": "~6.0.2",
     "viem": "^2.43.0"
   },
   "dependencies": {
